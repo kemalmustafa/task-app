@@ -3,7 +3,7 @@ const taskList = document.getElementById("taskList");
 const taskInput = document.getElementById("taskInput");
 const addBtn = document.getElementById("addBtn");
 
-// Görevleri çek
+
 async function fetchTasks() {
     const res = await fetch(apiUrl);
     const tasks = await res.json();
@@ -23,7 +23,7 @@ async function fetchTasks() {
     });
 }
 
-// Yeni görev ekle
+
 async function addTask() {
     const title = taskInput.value;
     if (!title) return;
@@ -36,7 +36,7 @@ async function addTask() {
     fetchTasks();
 }
 
-// Görev sil
+
 async function deleteTask(id) {
     await fetch(`${apiUrl}/${id}`, { method: "DELETE" });
     fetchTasks();
@@ -44,5 +44,5 @@ async function deleteTask(id) {
 
 addBtn.addEventListener("click", addTask);
 
-// Sayfa yüklendiğinde görevleri getir
+
 fetchTasks();
